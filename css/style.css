@@ -1,0 +1,262 @@
+:root {
+    --bg: #fbf3f2;
+    --card: #fff;
+    --txt: #2a1717;
+    --mut: #6e5555;
+    --bd: #ecd3d1;
+    --pri: #d62828;
+    --err: #fff;
+    --errbg: #7f1414;
+    --info: #8a1c1c;
+    --infobg: #fde4e4
+}
+
+@media (prefers-color-scheme:dark) {
+    :root {
+        --bg: #1a0f0f;
+        --card: #271616;
+        --txt: #f6eceb;
+        --mut: #c4a5a3;
+        --bd: #4a2d2b;
+        --pri: #e84a4a;
+        --err: #fff;
+        --errbg: #a82020;
+        --info: #ffb4b0;
+        --infobg: #3a1c1c;
+        color-scheme: dark
+    }
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--txt);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 20px 14px
+}
+
+main {
+    max-width: 820px;
+    margin: 0 auto
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 0 0 14px
+}
+
+h2 {
+    font-size: 1.05rem;
+    margin: 24px 0 10px
+}
+
+.buscador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+.buscador input {
+    flex: 1 1 220px;
+    padding: 11px 13px;
+    border: 2px solid var(--bd);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--txt);
+    font: inherit
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: var(--pri)
+}
+
+.btn {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 16px;
+    background: var(--pri);
+    color: #fff;
+    font-weight: 600
+}
+
+.btn.sec {
+    background: var(--card);
+    color: var(--txt);
+    border: 2px solid var(--bd)
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: default
+}
+
+.estado {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 500
+}
+
+.estado.error {
+    background: var(--errbg);
+    color: var(--err)
+}
+
+.estado.info {
+    background: var(--infobg);
+    color: var(--info)
+}
+
+.oculto {
+    display: none
+}
+
+.loader {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--mut)
+}
+
+.loader span {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    border: 5px solid var(--bd);
+    border-top-color: var(--pri);
+    border-radius: 50%;
+    animation: giro .8s linear infinite
+}
+
+@keyframes giro {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes entra {
+    from {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+#contenido {
+    animation: entra .5s ease both
+}
+
+.actual {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-top: 6px solid var(--pri);
+    border-radius: 16px;
+    padding: 22px
+}
+
+.lugar {
+    color: var(--mut);
+    font-size: .95rem
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0
+}
+
+.icono {
+    color: var(--pri);
+    line-height: 0
+}
+
+.temp {
+    font-size: 3.2rem;
+    font-weight: 800
+}
+
+.cond {
+    font-size: 1.15rem;
+    margin-bottom: 14px
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px
+}
+
+.datos div {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 12px
+}
+
+.datos small {
+    display: block;
+    color: var(--mut);
+    margin-bottom: 2px
+}
+
+.horas {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 8px
+}
+
+.hora {
+    flex: 0 0 84px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    animation: entra .4s ease both;
+    animation-delay: calc(var(--i)*25ms)
+}
+
+.hora small {
+    display: block;
+    color: var(--mut)
+}
+
+.hora .ic {
+    margin: 6px 0;
+    line-height: 0;
+    color: var(--pri)
+}
+
+.hora b {
+    display: block
+}
+
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.icono svg {
+    width: 64px;
+    height: 64px
+}
+
+.hora .ic svg {
+    width: 28px;
+    height: 28px
+}

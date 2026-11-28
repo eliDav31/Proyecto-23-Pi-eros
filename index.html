@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima por ubicación</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <h1>Clima por ubicación</h1>
+
+  <form id="form" class="buscador">
+    <input id="ubicacion" type="text" placeholder="Ciudad, país (ej. Bogotá, Colombia)" autocomplete="off">
+    <button type="submit" class="btn">Buscar</button>
+    <button type="button" id="btn-gps" class="btn sec">Mi ubicación</button>
+    <button type="button" id="btn-refrescar" class="btn sec">Refrescar</button>
+  </form>
+
+  <div id="estado" class="estado" hidden></div>
+  <div id="loader" class="loader" hidden><span></span><p>Cargando clima…</p></div>
+
+  <section id="contenido" class="oculto">
+    <div class="actual">
+      <div class="lugar" id="lugar"></div>
+      <div class="fila">
+        <div class="icono" id="icono"></div>
+        <div class="temp" id="temp"></div>
+      </div>
+      <div class="cond" id="cond"></div>
+      <div class="datos">
+        <div><small>Viento</small><b id="viento"></b></div>
+        <div><small>Probabilidad de lluvia</small><b id="lluvia"></b></div>
+        <div><small>Actualizado</small><b id="actualizado"></b></div>
+      </div>
+    </div>
+
+    <h2>Últimas 24 horas</h2>
+    <div class="horas" id="pasadas"></div>
+
+    <h2>Próximas 24 horas</h2>
+    <div class="horas" id="futuras"></div>
+  </section>
+</main>
+
+<script src="js.js"></script>
+</body>
+</html>
